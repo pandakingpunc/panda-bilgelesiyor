@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Panda Bilgeleşiyor · Mustilico 2.0</title>
+  <style>
+    :root {
+      --bg: #eff4f1;
+      --surface: #ffffff;
+      --surface-2: #e3ece6;
+      --ink: #111613;
+      --muted: #526158;
+      --accent: #1d6b42;
+      --accent-soft: #def1e6;
+      --warn-bg: #fef7d7;
+      --warn-border: #d9b236;
+      --warn-ink: #5e4406;
+      --border: #d0ddd5;
+      --shadow: 0 10px 28px rgba(17, 22, 19, 0.07);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+    }
+
+    .app {
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      height: 100vh;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 16px 16px;
+      gap: 10px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--ink);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .model-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid #c5dfc9;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn:hover { background: var(--surface-2); border-color: #c5bcab; }
+    .btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .banner {
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-ink);
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .empty {
+      margin: auto;
+      text-align: center;
+      max-width: 560px;
+      padding: 16px;
+    }
+
+    .empty h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+
+    .empty p {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .starters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+    }
+
+    .starter {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.12s;
+    }
+
+    .starter:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    .msg {
+      display: flex;
+      flex-direction: column;
+      max-width: 82%;
+      gap: 4px;
+    }
+
+    .msg.user { align-self: flex-end; }
+    .msg.assistant { align-self: flex-start; }
+
+    .msg-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 0 4px;
+    }
+
+    .msg.user .msg-label { text-align: right; }
+
+    .bubble {
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 14.5px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .msg.user .bubble {
+      background: var(--ink);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg.assistant .bubble {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .bubble pre {
+      background: #1d2220;
+      color: #f4f1ea;
+      padding: 10px 12px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 13px;
+      margin: 8px 0;
+      white-space: pre;
+    }
+
+    .bubble code {
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 0.92em;
+      background: rgba(30, 36, 33, 0.08);
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    .bubble pre code {
+      background: transparent;
+      padding: 0;
+    }
+
+    .meta {
+      font-size: 11px;
+      color: var(--muted);
+      padding: 0 4px;
+    }
+
+    form.composer {
+      display: flex;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    textarea {
+      flex: 1;
+      resize: none;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14.5px;
+      min-height: 24px;
+      max-height: 140px;
+      padding: 4px 6px;
+    }
+
+    .send {
+      border: none;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 0 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .send:disabled { opacity: 0.55; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🐼</div>
+        <div>
+          <h1>Panda Bilgeleşiyor</h1>
+          <div class="subtitle" id="deviceInfo">Yerel sohbet arayüzü · bağlanıyor…</div>
+        </div>
+      </div>
+      <div class="controls">
+        <span class="model-pill"><span class="dot"></span> Model: Mustilico 2.0</span>
+        <button type="button" class="btn" id="modeBtn" title="Deterministik (sabit) veya Yaratıcı (sampling) üretim">Mod: Sabit</button>
+        <button type="button" class="btn" id="resetBtn">Yeni Sohbet</button>
+      </div>
+    </header>
+
+    <div class="banner">
+      <span>⚠️</span>
+      <span><strong>Eğlencelik deney:</strong> Megazeka serisinden farklıdır; <code>turkce-distil-sohbet</code> (509 örnek) ile eğitilmiş minik bir 1,7B LoRA denemesidir. Aman ciddi işlerde kullanmayın!</span>
+    </div>
+
+    <main class="chat" id="chat"></main>
+
+    <form class="composer" id="composer">
+      <textarea id="input" rows="1" placeholder="Mustilico 2.0'a bir şey sor… (Enter: gönder, Shift+Enter: alt satır)"></textarea>
+      <button type="submit" class="send" id="sendBtn">Gönder</button>
+    </form>
+  </div>
+
+  <script>
+    const chatEl = document.getElementById("chat");
+    const inputEl = document.getElementById("input");
+    const sendBtn = document.getElementById("sendBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const modeBtn = document.getElementById("modeBtn");
+    const deviceInfoEl = document.getElementById("deviceInfo");
+    const composerEl = document.getElementById("composer");
+
+    const STARTERS = [
+      "aga selam sen kimsin",
+      "Bir ürün 400 TL'den %25 zamlandı, sonra yeni fiyatından %20 indirim yapıldı. Son fiyat kaç TL?",
+      "bugün canım sıkkın biraz muhabbet edek",
+      "Python'da bir metindeki sesli harfleri sayan kısa bir fonksiyon yaz."
+    ];
+
+    let messages = [];
+    let creative = false;
+    let busy = false;
+
+    function escapeHtml(s) {
+      return s
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatText(text) {
+      const parts = text.split(/```(\w*)\n?([\s\S]*?)```/g);
+      let html = "";
+      for (let i = 0; i < parts.length; i++) {
+        if (i % 3 === 0) {
+          let seg = escapeHtml(parts[i]);
+          seg = seg.replace(/`([^`]+)`/g, "<code>$1</code>");
+          html += seg;
+        } else if (i % 3 === 2) {
+          html += `<pre><code>${escapeHtml(parts[i].trim())}</code></pre>`;
+        }
+      }
+      return html;
+    }
+
+    function render() {
+      chatEl.innerHTML = "";
+      if (messages.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.innerHTML = `
+          <h2>🐼 Panda bilgeleşmeye çalışıyor.</h2>
+          <p>Uygulama <strong>Panda Bilgeleşiyor</strong>, arkadaki model <strong>Mustilico 2.0</strong> (Qwen3-1.7B QLoRA). Bilgelik garanti edilmez; sohbet başlatmak için aşağıdan bir şey seçebilir ya da direkt yazabilirsin.</p>
+          <div class="starters"></div>
+        `;
+        const grid = empty.querySelector(".starters");
+        STARTERS.forEach((text) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "starter";
+          btn.textContent = text;
+          btn.onclick = () => sendMessage(text);
+          grid.appendChild(btn);
+        });
+        chatEl.appendChild(empty);
+        return;
+      }
+
+      messages.forEach((m) => {
+        const wrap = document.createElement("div");
+        wrap.className = `msg ${m.role}`;
+        const label = document.createElement("div");
+        label.className = "msg-label";
+        label.textContent = m.role === "user" ? "Sen" : "Mustilico 2.0";
+        const bubble = document.createElement("div");
+        bubble.className = "bubble";
+        bubble.innerHTML = m.role === "assistant" ? formatText(m.content) : escapeHtml(m.content);
+        wrap.appendChild(label);
+        wrap.appendChild(bubble);
+        if (m.meta) {
+          const meta = document.createElement("div");
+          meta.className = "meta";
+          meta.textContent = m.meta;
+          wrap.appendChild(meta);
+        }
+        chatEl.appendChild(wrap);
+      });
+
+      if (busy) {
+        const thinking = document.createElement("div");
+        thinking.className = "msg assistant";
+        thinking.innerHTML = `
+          <div class="msg-label">Mustilico 2.0</div>
+          <div class="bubble">🐼 Panda düşünüyor…</div>
+        `;
+        chatEl.appendChild(thinking);
+      }
+
+      chatEl.scrollTop = chatEl.scrollHeight;
+    }
+
+    async function sendMessage(text) {
+      const clean = text.trim();
+      if (!clean || busy) return;
+      messages.push({ role: "user", content: clean });
+      inputEl.value = "";
+      inputEl.style.height = "auto";
+      busy = true;
+      sendBtn.disabled = true;
+      render();
+
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            messages: messages.map(({ role, content }) => ({ role, content })),
+            creative,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Bilinmeyen hata");
+        messages.push({
+          role: "assistant",
+          content: data.reply,
+          meta: `${data.output_tokens} token · ${data.elapsed_sec} sn (${data.tokens_per_sec} tok/sn)`,
+        });
+      } catch (err) {
+        messages.push({
+          role: "assistant",
+          content: `Hata: ${err.message}`,
+        });
+      } finally {
+        busy = false;
+        sendBtn.disabled = false;
+        render();
+        inputEl.focus();
+      }
+    }
+
+    composerEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      sendMessage(inputEl.value);
+    });
+
+    inputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage(inputEl.value);
+      }
+    });
+
+    inputEl.addEventListener("input", () => {
+      inputEl.style.height = "auto";
+      inputEl.style.height = Math.min(inputEl.scrollHeight, 140) + "px";
+    });
+
+    resetBtn.addEventListener("click", () => {
+      if (busy) return;
+      messages = [];
+      render();
+      inputEl.focus();
+    });
+
+    modeBtn.addEventListener("click", () => {
+      creative = !creative;
+      modeBtn.textContent = creative ? "Mod: Yaratıcı" : "Mod: Sabit";
+      modeBtn.classList.toggle("active", creative);
+    });
+
+    fetch("/api/health")
+      .then((r) => r.json())
+      .then((d) => {
+        deviceInfoEl.textContent = `Yerel sohbet arayüzü · ${d.base_model} · ${d.device}`;
+      })
+      .catch(() => {
+        deviceInfoEl.textContent = "Yerel sohbet arayüzü · sunucuya ulaşılamadı";
+      });
+
+    render();
+  </script>
+</body>
+</html>

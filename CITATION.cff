@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "Bu deneysel projeye atıf yapmak isterseniz aşağıdaki bilgileri kullanabilirsiniz."
-title: "Mustilico 2.0"
+message: "Panda Bilgeleşiyor (Mustilico 2.0) projesine atıf yapmak isterseniz aşağıdaki bilgileri kullanabilirsiniz."
+title: "Panda Bilgeleşiyor (Mustilico 2.0)"
 type: software
 authors:
   - family-names: "Karatüm"
@@ -9,6 +9,8 @@ authors:
 version: "2.0.0"
 date-released: "2026-12-22"
 license: MIT
+repository-code: "https://github.com/pandakingpunc/panda-bilgelesiyor"
 abstract: >-
-  Qwen3-1.7B tabanı üzerine 521 örneklik Türkçe/İngilizce açık distilasyon verisiyle
-  RTX 4060 üzerinde eğitilmiş eğlencelik ve deneysel bir yerel LoRA adaptörü.
+  Panda serisinin dördüncü üyesi: Panda Bilgeleşiyor yerel sohbet uygulaması ve içindeki
+  Mustilico 2.0 (Qwen3-1.7B 4-bit QLoRA) deneysel adaptörü. Megazeka serisinden farklı,
+  eğlence amaçlı küçük bir yerel model denemesidir.
