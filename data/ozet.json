@@ -1,0 +1,13 @@
+{
+  "base_count": 509,
+  "extra_kimlik_count": 12,
+  "total_count": 521,
+  "train_count": 467,
+  "eval_count": 54,
+  "seed": 3407,
+  "eval_ratio": 0.1,
+  "train_tr": 376,
+  "train_en": 91,
+  "eval_tr": 41,
+  "eval_en": 13
+}

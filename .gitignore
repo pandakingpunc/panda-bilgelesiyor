@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+checkpoints/
+unsloth_compiled_cache/
+data/train.jsonl
+data/eval.jsonl
+.venv/
+*.tmp
